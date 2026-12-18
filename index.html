@@ -1,0 +1,1507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>AAMUSH ABI FRONT DESK</title>
+
+<style>
+:root {
+  --navy: #102b46;
+  --navy-light: #183e60;
+  --teal: #087f83;
+  --gold: #d5ad59;
+  --bg: #f3f6fa;
+  --white: #ffffff;
+  --text: #26384a;
+  --muted: #78889a;
+  --border: #e5eaf0;
+  --green: #198754;
+  --red: #dc3545;
+  --orange: #e49a27;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* APPLICATION LAYOUT */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 260px;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: transform .3s ease;
+  z-index: 100;
+}
+
+.brand {
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  background: var(--teal);
+  border: 2px solid var(--gold);
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.brand h2 {
+  font-size: 17px;
+  letter-spacing: .5px;
+}
+
+.brand p {
+  font-size: 10px;
+  color: #c5d4e0;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.sidebar-label {
+  color: #91a8ba;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.4px;
+  padding: 22px 20px 9px;
+}
+
+.navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.nav-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #d8e3ed;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: var(--navy-light);
+  color: white;
+}
+
+.nav-item.active {
+  border-left: 4px solid var(--gold);
+}
+
+.nav-icon {
+  width: 21px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.nav-arrow {
+  margin-left: auto;
+  transition: transform .2s;
+}
+
+.nav-group.open .nav-arrow {
+  transform: rotate(90deg);
+}
+
+.submenu {
+  display: none;
+  background: rgba(0,0,0,.16);
+  padding: 5px 0;
+}
+
+.nav-group.open .submenu {
+  display: block;
+}
+
+.submenu button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #b9cad8;
+  text-align: left;
+  padding: 10px 20px 10px 52px;
+  font-size: 12px;
+}
+
+.submenu button:hover,
+.submenu button.active {
+  color: white;
+  background: rgba(255,255,255,.08);
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding: 17px 20px;
+  font-size: 11px;
+  color: #aebfcd;
+  line-height: 1.7;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 75px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  gap: 15px;
+}
+
+.top-left, .top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 23px;
+}
+
+.page-heading {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.page-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  width: 220px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  font-size: 12px;
+}
+
+.search-box input:focus {
+  border-color: var(--teal);
+}
+
+.icon-button {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 16px;
+  position: relative;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.avatar {
+  background: var(--teal);
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+/* CONTENT */
+
+.content {
+  padding: 27px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 15px;
+}
+
+.welcome h1 {
+  font-size: 23px;
+  color: var(--navy);
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.date-display {
+  background: white;
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* BUTTONS */
+
+.btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #066a6e;
+}
+
+.btn-outline {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: white;
+  padding: 19px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.stat-number {
+  font-size: 27px;
+  font-weight: bold;
+  margin-top: 15px;
+  color: var(--navy);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.stat-note {
+  font-size: 10px;
+  margin-top: 11px;
+  color: var(--green);
+}
+
+/* DASHBOARD PANELS */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+.panel-header h3 {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.panel-header span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* QUEUE */
+
+.queue-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+
+.queue-row:last-child {
+  border-bottom: none;
+}
+
+.patient-info strong {
+  display: block;
+  font-size: 12px;
+}
+
+.patient-info small {
+  color: var(--muted);
+  font-size: 10px;
+  display: block;
+  margin-top: 4px;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.status-waiting {
+  background: #fff1d6;
+  color: #9b6500;
+}
+
+.status-progress {
+  background: #dff3f1;
+  color: #087f83;
+}
+
+.status-complete {
+  background: #e2f3e8;
+  color: #198754;
+}
+
+/* QUICK ACTIONS */
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.action-card {
+  padding: 15px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafcfe;
+  text-align: left;
+  transition: .2s;
+}
+
+.action-card:hover {
+  border-color: var(--teal);
+  background: #f0fafa;
+}
+
+.action-card span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.action-card strong {
+  font-size: 11px;
+  color: var(--navy);
+}
+
+.action-card small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* TABLE */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+th {
+  background: #f6f8fb;
+  text-align: left;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 12px;
+}
+
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 13px 12px;
+  font-size: 11px;
+}
+
+td strong {
+  color: var(--navy);
+}
+
+/* PAGE CONTENT */
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+}
+
+.page-placeholder {
+  background: white;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.page-placeholder h2 {
+  color: var(--navy);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.page-placeholder p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.placeholder-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(12,28,44,.65);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 22px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--teal);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* NOTIFICATIONS */
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--navy);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: none;
+  z-index: 500;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.toast.show {
+  display: block;
+}
+
+/* FOOTER */
+
+.main-footer {
+  text-align: center;
+  padding: 22px;
+  font-size: 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:750px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .topbar {
+    padding: 0 15px;
+    height: 65px;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .profile span {
+    display: none;
+  }
+
+  .content {
+    padding: 17px 13px;
+  }
+
+  .welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .welcome h1 {
+    font-size: 20px;
+  }
+
+  .date-display {
+    font-size: 10px;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-number {
+    font-size: 23px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+}
+
+@media(max-width:380px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <h2>AAMUSH ABI</h2>
+    <p>FRONT DESK MANAGEMENT</p>
+  </div>
+
+  <div class="sidebar-label">MAIN MENU</div>
+
+  <nav class="navigation">
+
+    <button class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">▦</span>
+      Dashboard
+    </button>
+
+    <div class="nav-group open">
+      <button class="nav-item" data-toggle="patients">
+        <span class="nav-icon">♙</span>
+        Patient Management
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="registration">Patient Registration</button>
+        <button data-page="records">Patient Records</button>
+        <button data-page="patient-search">Patient Search</button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item" data-toggle="appointments">
+        <span class="nav-icon">▣</span>
+        Appointments
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="appointment-booking">Book Appointment</button>
+        <button data-page="appointment-list">Appointment Schedule</button>
+        <button data-page="appointment-history">Appointment History</button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item" data-toggle="reception">
+        <span class="nav-icon">▤</span>
+        Reception Operations
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="checkin">Patient Check-in</button>
+        <button data-page="queue">Queue Management</button>
+        <button data-page="visitors">Visitor Register</button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item" data-toggle="departments">
+        <span class="nav-icon">✚</span>
+        Departments
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="clinical">Clinical Services</button>
+        <button data-page="laboratory">Laboratory</button>
+        <button data-page="pharmacy">Pharmacy</button>
+        <button data-page="radiology">Radiology</button>
+        <button data-page="billing">Billing & Payments</button>
+      </div>
+    </div>
+
+    <div class="sidebar-label">ADMINISTRATION</div>
+
+    <div class="nav-group">
+      <button class="nav-item" data-toggle="staff">
+        <span class="nav-icon">♧</span>
+        Staff Management
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="staff-directory">Staff Directory</button>
+        <button data-page="staff-roles">Roles & Responsibilities</button>
+        <button data-page="attendance">Staff Attendance</button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item" data-toggle="reports">
+        <span class="nav-icon">▥</span>
+        Reports & Analytics
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="patient-reports">Patient Reports</button>
+        <button data-page="operational-reports">Operational Reports</button>
+        <button data-page="financial-reports">Financial Reports</button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item" data-toggle="settings">
+        <span class="nav-icon">⚙</span>
+        System Settings
+        <span class="nav-arrow">›</span>
+      </button>
+      <div class="submenu">
+        <button data-page="institution">Institution Profile</button>
+        <button data-page="users">User Administration</button>
+        <button data-page="configuration">System Configuration</button>
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <strong>AAMUSH TECHNOLOGIES</strong><br>
+    Healthcare Management Solutions<br>
+    Version 1.0 · Demonstration
+  </div>
+
+</aside>
+
+<!-- MAIN APPLICATION -->
+
+<main class="main">
+
+  <header class="topbar">
+
+    <div class="top-left">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <div>
+        <div class="page-heading" id="pageHeading">Dashboard</div>
+        <div class="page-subtitle">AAMUSH ABI FRONT DESK</div>
+      </div>
+    </div>
+
+    <div class="top-right">
+
+      <div class="search-box">
+        <input type="search" id="globalSearch"
+          placeholder="Search patients or records...">
+      </div>
+
+      <button class="icon-button" id="notificationButton"
+        title="Notifications">♧</button>
+
+      <div class="profile">
+        <div class="avatar">AD</div>
+        <span>Administrator</span>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD PAGE -->
+
+    <section class="page-view active" id="page-dashboard">
+
+      <div class="welcome">
+        <div>
+          <h1>Healthcare Operations Dashboard</h1>
+          <p>Institutional overview and front-office activities.</p>
+        </div>
+
+        <div class="date-display" id="currentDate"></div>
+      </div>
+
+      <div class="panel" style="border-left:4px solid var(--teal);">
+        <div style="font-size:10px;color:var(--teal);font-weight:bold;
+        letter-spacing:1px;margin-bottom:7px;">
+          DEMONSTRATION ENVIRONMENT
+        </div>
+        <strong style="font-size:15px;color:var(--navy);">
+          Mbezi Medical Clinic (MMC)
+        </strong>
+        <p style="font-size:11px;color:var(--muted);margin-top:5px;">
+          Mbezi Beach, Dar es Salaam, Tanzania
+        </p>
+      </div>
+
+      <!-- STATISTICS -->
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Registered Patients</span>
+            <div class="stat-icon" style="background:#e5f0fb;">♙</div>
+          </div>
+          <div class="stat-number" id="patientCount">1,284</div>
+          <div class="stat-note">Demonstration figure</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Today's Appointments</span>
+            <div class="stat-icon" style="background:#e2f4f1;">▣</div>
+          </div>
+          <div class="stat-number">36</div>
+          <div class="stat-note">Scheduled appointments</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Patients Waiting</span>
+            <div class="stat-icon" style="background:#fff1d6;">◷</div>
+          </div>
+          <div class="stat-number">12</div>
+          <div class="stat-note" style="color:var(--orange);">
+            Awaiting service
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Departments</span>
+            <div class="stat-icon" style="background:#f0eafb;">✚</div>
+          </div>
+          <div class="stat-number">8</div>
+          <div class="stat-note">Configured demonstration units</div>
+        </div>
+
+      </div>
+
+      <!-- DASHBOARD GRID -->
+
+      <div class="dashboard-grid">
+
+        <div class="panel">
+
+          <div class="panel-header">
+            <h3>Patient Queue Overview</h3>
+            <button class="btn btn-outline"
+              onclick="showPage('queue')">View Queue</button>
+          </div>
+
+          <div class="queue-row">
+            <div class="patient-info">
+              <strong>MMC-2026-001</strong>
+              <small>General Consultation</small>
+            </div>
+            <span class="status status-waiting">Waiting</span>
+          </div>
+
+          <div class="queue-row">
+            <div class="patient-info">
+              <strong>MMC-2026-002</strong>
+              <small>Laboratory</small>
+            </div>
+            <span class="status status-progress">In Service</span>
+          </div>
+
+          <div class="queue-row">
+            <div class="patient-info">
+              <strong>MMC-2026-003</strong>
+              <small>Pharmacy</small>
+            </div>
+            <span class="status status-complete">Completed</span>
+          </div>
+
+          <div class="queue-row">
+            <div class="patient-info">
+              <strong>MMC-2026-004</strong>
+              <small>General Consultation</small>
+            </div>
+            <span class="status status-waiting">Waiting</span>
+          </div>
+
+        </div>
+
+        <div class="panel">
+
+          <div class="panel-header">
+            <h3>Quick Actions</h3>
+            <span>Reception desk</span>
+          </div>
+
+          <div class="action-grid">
+
+            <button class="action-card"
+              onclick="openPatientModal()">
+              <span>♙</span>
+              <strong>Register Patient</strong>
+              <small>Create a patient record</small>
+            </button>
+
+            <button class="action-card"
+              onclick="showPage('appointment-booking')">
+              <span>▣</span>
+              <strong>Book Appointment</strong>
+              <small>Schedule a consultation</small>
+            </button>
+
+            <button class="action-card"
+              onclick="showPage('checkin')">
+              <span>☑</span>
+              <strong>Patient Check-in</strong>
+              <small>Receive arriving patients</small>
+            </button>
+
+            <button class="action-card"
+              onclick="showPage('queue')">
+              <span>◷</span>
+              <strong>Manage Queue</strong>
+              <small>Monitor patient flow</small>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RECENT REGISTRATIONS -->
+
+      <div class="panel">
+
+        <div class="panel-header">
+          <h3>Recent Patient Registrations</h3>
+          <span>Sample records</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Registration Date</th>
+                <th>Department</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="patientTable">
+
+              <tr>
+                <td><strong>MMC-001</strong></td>
+                <td>Demo Patient One</td>
+                <td>19 Dec 2026</td>
+                <td>General</td>
+                <td><span class="status status-progress">Registered</span></td>
+              </tr>
+
+              <tr>
+                <td><strong>MMC-002</strong></td>
+                <td>Demo Patient Two</td>
+                <td>19 Dec 2026</td>
+                <td>Laboratory</td>
+                <td><span class="status status-waiting">Pending</span></td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DYNAMIC APPLICATION PAGES -->
+
+    <section id="page-dynamic" class="page-view">
+
+      <div class="page-placeholder">
+        <div class="placeholder-icon" id="dynamicIcon">▦</div>
+        <h2 id="dynamicTitle">Application Module</h2>
+        <p id="dynamicDescription">
+          This module is part of the AAMUSH ABI FRONT DESK architecture.
+        </p>
+        <br>
+        <p>
+          The module interface will be developed and integrated in the
+          subsequent development stages.
+        </p>
+        <br>
+        <button class="btn btn-primary"
+          onclick="showPage('dashboard')">Return to Dashboard</button>
+      </div>
+
+    </section>
+
+    <footer class="main-footer">
+      AAMUSH ABI FRONT DESK · Developed by AAMUSH TECHNOLOGIES<br>
+      Initial Demonstration: Mbezi Medical Clinic · Dar es Salaam, Tanzania
+      <br><br>
+      © 2026 AAMUSH TECHNOLOGIES. All rights reserved.
+    </footer>
+
+  </div>
+
+</main>
+</div>
+
+<!-- PATIENT REGISTRATION MODAL -->
+
+<div class="modal-overlay" id="patientModal">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <h3>Patient Registration</h3>
+      <button class="close-modal"
+        onclick="closePatientModal()">×</button>
+    </div>
+
+    <form id="patientForm">
+
+      <div class="form-group">
+        <label>Patient Full Name *</label>
+        <input type="text" id="patientName"
+          placeholder="Enter full name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gender *</label>
+        <select id="patientGender" required>
+          <option value="">Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="patientDob">
+      </div>
+
+      <div class="form-group">
+        <label>Telephone Number</label>
+        <input type="tel" id="patientPhone"
+          placeholder="+255...">
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <select id="patientDepartment">
+          <option>General Consultation</option>
+          <option>Laboratory</option>
+          <option>Pharmacy</option>
+          <option>Radiology</option>
+          <option>Dental</option>
+          <option>Maternity</option>
+          <option>Emergency</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline"
+          onclick="closePatientModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          Register Patient
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* DATE AND TIME */
+
+const dateElement = document.getElementById("currentDate");
+
+function updateDate() {
+  dateElement.textContent = new Date().toLocaleDateString(
+    "en-GB",
+    {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }
+  );
+}
+
+updateDate();
+
+/* MOBILE SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  sidebar.classList.toggle("mobile-open");
+});
+
+/* EXPANDABLE NAVIGATION */
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const group = button.parentElement;
+    group.classList.toggle("open");
+  });
+});
+
+/* PAGE NAVIGATION */
+
+const pageNames = {
+  dashboard: "Dashboard",
+  registration: "Patient Registration",
+  records: "Patient Records",
+  "patient-search": "Patient Search",
+  "appointment-booking": "Appointment Booking",
+  "appointment-list": "Appointment Schedule",
+  "appointment-history": "Appointment History",
+  checkin: "Patient Check-in",
+  queue: "Queue Management",
+  visitors: "Visitor Register",
+  clinical: "Clinical Services",
+  laboratory: "Laboratory",
+  pharmacy: "Pharmacy",
+  radiology: "Radiology",
+  billing: "Billing & Payments",
+  "staff-directory": "Staff Directory",
+  "staff-roles": "Staff Roles & Responsibilities",
+  attendance: "Staff Attendance",
+  "patient-reports": "Patient Reports",
+  "operational-reports": "Operational Reports",
+  "financial-reports": "Financial Reports",
+  institution: "Institution Profile",
+  users: "User Administration",
+  configuration: "System Configuration"
+};
+
+function showPage(page) {
+
+  document.querySelectorAll(".page-view").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-item, .submenu button")
+    .forEach(button => button.classList.remove("active"));
+
+  if (page === "dashboard") {
+
+    document.getElementById("page-dashboard")
+      .classList.add("active");
+
+  } else {
+
+    document.getElementById("page-dynamic")
+      .classList.add("active");
+
+    const title = pageNames[page] || "Application Module";
+
+    document.getElementById("dynamicTitle").textContent = title;
+
+    document.getElementById("dynamicDescription").textContent =
+      title + " is a designated module of AAMUSH ABI FRONT DESK.";
+
+    document.getElementById("dynamicIcon").textContent =
+      page.includes("patient") || page === "registration" ? "♙" :
+      page.includes("appointment") ? "▣" :
+      page.includes("queue") || page === "checkin" ? "◷" :
+      page.includes("staff") ? "♧" :
+      page.includes("report") ? "▥" : "✚";
+
+  }
+
+  document.getElementById("pageHeading").textContent =
+    pageNames[page] || "Dashboard";
+
+  const activeButton = document.querySelector(
+    '[data-page="' + page + '"]'
+  );
+
+  if (activeButton) {
+    activeButton.classList.add("active");
+
+    const parentGroup = activeButton.closest(".nav-group");
+
+    if (parentGroup) {
+      parentGroup.classList.add("open");
+    }
+  }
+
+  sidebar.classList.remove("mobile-open");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+/* NAVIGATION EVENTS */
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+/* PATIENT REGISTRATION MODAL */
+
+function openPatientModal() {
+  document.getElementById("patientModal").classList.add("show");
+}
+
+function closePatientModal() {
+  document.getElementById("patientModal").classList.remove("show");
+}
+
+/* NOTIFICATION MESSAGE */
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+/* PATIENT REGISTRATION DEMONSTRATION */
+
+let patientNumber = 2;
+
+document.getElementById("patientForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("patientName").value;
+    const department = document.getElementById("patientDepartment").value;
+
+    patientNumber++;
+
+    const patientID = "MMC-" + String(patientNumber).padStart(3, "0");
+
+    const table = document.getElementById("patientTable");
+
+    const row = document.createElement("tr");
+
+    const values = [
+      patientID,
+      name,
+      new Date().toLocaleDateString("en-GB"),
+      department
+    ];
+
+    values.forEach(value => {
+      const cell = document.createElement("td");
+
+      if (value === patientID) {
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+        cell.appendChild(strong);
+      } else {
+        cell.textContent = value;
+      }
+
+      row.appendChild(cell);
+    });
+
+    const statusCell = document.createElement("td");
+    const status = document.createElement("span");
+
+    status.className = "status status-progress";
+    status.textContent = "Registered";
+
+    statusCell.appendChild(status);
+    row.appendChild(statusCell);
+
+    table.prepend(row);
+
+    document.getElementById("patientCount").textContent =
+      (1284 + patientNumber - 2).toLocaleString();
+
+    this.reset();
+
+    closePatientModal();
+
+    showToast("Demonstration patient registered successfully.");
+
+  }
+);
+
+/* GLOBAL SEARCH */
+
+document.getElementById("globalSearch").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter" && this.value.trim()) {
+
+      showPage("patient-search");
+
+      document.getElementById("dynamicDescription").textContent =
+        "Search query: " + this.value.trim() +
+        ". Patient search integration will be developed in a later stage.";
+
+    }
+
+  }
+);
+
+/* NOTIFICATIONS */
+
+document.getElementById("notificationButton").addEventListener(
+  "click",
+  () => {
+    showToast("You have no new demonstration notifications.");
+  }
+);
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+document.getElementById("patientModal").addEventListener(
+  "click",
+  function(event) {
+
+    if (event.target === this) {
+      closePatientModal();
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
